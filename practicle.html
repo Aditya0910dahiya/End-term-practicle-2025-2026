@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vowel and Consonant Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            background: rgb(255, 255, 255);
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgb(255, 255, 255);
+        }
+
+        input {
+            padding: 8px;
+            width: 80%;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: rgb(46, 55, 140);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Vowel & Consonant Checker</h2>
+
+    <input type="text" id="letter" maxlength="1" placeholder="Enter a letter">
+
+    <br>
+
+    <button onclick="checkLetter()">Check</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function checkLetter() {
+    let ch = document.getElementById("letter").value.toLowerCase();
+
+    if (ch >= 'a' && ch <= 'z') {
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+            document.getElementById("result").innerHTML = ch + " is a Vowel";
+        } else {
+            document.getElementById("result").innerHTML = ch + " is a Consonant";
+        }
+    } else {
+        document.getElementById("result").innerHTML = "Please enter a valid alphabet!";
+    }
+}
+</script>
+
+</body>
+</html>
